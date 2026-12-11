@@ -1,0 +1,65 @@
+Para empezar utilicé Claude porque podía leer directamente los documentos(tanto la rubrica y la aplicación web ya hecha), 
+por lo cual me explicaba cada paso para que yo entendiera lo que entregaba, ademas se construyó y probó la API con el verificador de la aplicación web antes de dármela. 
+El código lo copié siguiendo su guía, lo ejecuté en mi computador para comprobar que funcionara.
+
+Revisión de la evaluación
+
+Como no había asistido a muchas clases, le pedí a la IA que analizara el documento completo (instrucciones, contrato y rúbrica) y me explicara de qué trata, qué hacer y cómo hacerlo. Me explicó que:
+- La nota se reparte en la API contra el contrato (50%), la defensa en vivo (35%) y el uso de la IA (15%). Una API perfecta vale como máximo 50 puntos, por lo que hay que entender el código para la defensa.
+- El contrato pide 18 endpoints, todo en JSON, autenticación JWT (acceso de 30 minutos y renovación de 1 día) y CORS para la aplicación web.
+- Cuando varias condiciones fallan, los errores se evalúan en este orden: 401, 404, 403 y 400.
+
+Después, como el profe indicó que la aplicación web no se puede modificar y que las preguntas serán directas, 
+le pedí ejemplos de preguntas (por ejemplo, qué pasa si se piden 10 registros por página, dónde se configura quién puede ver los datos y cómo funciona la búsqueda) y en qué parte del código se responde cada una.
+
+Revisión de la aplicación web
+
+Le entregué la aplicación web para que la revisara y me dijera cómo conectarla. No se modificó su código, 
+solo se ejecutó y se agregó el archivo de configuración .env.local. Me indicó que:
+- El archivo env.local.example llegó sin el punto inicial, por lo que debe copiarse como .env.local con la dirección de la API.
+- Tiene una página de diagnóstico (/diagnostico) con 56 pruebas del contrato, y para llegar al nivel Destacado hay que pasarlas todas.
+- Nunca pide un tamaño de página, así que siempre usa el valor por defecto (6).
+
+Construcción de la API
+
+Le pedí que armara la API con Django REST Framework y JWT y que me la explicara por pasos. Me dio esta guía:
+
+Paso 1 - Proyecto: entorno virtual, instalación de librerías y creación del proyecto y la app.
+Paso 2 - settings.py: DRF, JWT, CORS, respuestas solo en JSON y permiso de lectura pública con escritura con token.
+Paso 3 - models.py: Categoria, Etiqueta y Evento, con sus migraciones.
+Paso 4 - serializers.py: registro, categorías, etiquetas y eventos, con sus validaciones.
+Paso 5 - permissions.py y pagination.py: permiso para que solo el organizador modifique su evento, y paginación de 6 por página con máximo 50.
+Paso 6 - views.py: vistas de autenticación, categorías, etiquetas y eventos (con búsqueda, orden y filtros).
+Paso 7 - urls.py: rutas bajo /api/v1/ y 404 en JSON.
+
+Decisiones que propuso y por qué las acepté:
+- Autenticación solo con JWT, porque con sesiones los errores salen 403 y el contrato pide 401.
+- Paginación solo en eventos, porque categorías y etiquetas deben ser una lista simple.
+- Organizador de solo lectura, asignado desde el token, para que el cliente no pueda elegir al dueño del evento.
+- Permiso de organizador en la vista de detalle, con lo que el orden 401, 404, 403 y 400 se cumple solo.
+- Revisar antes de borrar una categoría, para responder 409 en lugar de un error 500.
+
+Dudas que le consulté
+
+Me confundí con varias partes y se las pregunté a la IA:
+- Carpetas y archivos: dónde crear el proyecto respecto a la aplicación web, qué crea Django solo y qué archivos debo crear yo.
+- Para qué sirve el diagnóstico y por qué la API y la aplicación web deben estar encendidas al mismo tiempo.
+- Un error de conexión ("No hay respuesta de la API"): al revisarlo con la IA, vi que había abierto la aplicación con la dirección Network de la terminal y no con localhost:3000, y la API solo acepta esos dos orígenes.
+- Por qué la dirección raíz de la API muestra un 404 en JSON.
+- Cómo ordenar los commits y subirlos con GitHub Desktop.
+
+Correcciones y cambios
+- Para el 404 en JSON se había propuesto un handler404, pero Django solo lo usa con DEBUG en False. Se reemplazó por una ruta comodín al final del urls.py del proyecto.
+- Se había sugerido cargar datos de prueba, pero al revisar el verificador se vio que crea los suyos.
+- La lista de archivos que debía crear yo omitía serializers.py, y se corrigió.
+- Las etiquetas se iban a ordenar por id, pero en el código final se ordenan por nombre desde el modelo.
+
+Qué verifiqué yo
+- Ejecuté el código en mi computador y corrí el diagnóstico de la aplicación web: 56 de 56 verificaciones y 50 de 50 puntos del bloque A.
+- Probé la aplicación web con la API encendida (registro, inicio de sesión y manejo de eventos).
+- Le pedí explicaciones de cada parte (configuración, seguridad, paginación y búsqueda) para poder explicarlas y modificarlas en la defensa.
+
+Documentación y commits
+
+Le pedí ayuda para escribir el README con las instrucciones de uso, y para agrupar y redactar los commits con nombre y descripción para GitHub Desktop.
+ El historial se ordenó una vez terminada la API.
