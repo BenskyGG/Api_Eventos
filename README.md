@@ -4,34 +4,39 @@
 
 Windows (PowerShell o CMD):
 
-bash
+
+```bash
 python -m venv venv
 venv\Scripts\activate
+```
 
 Mac / Linux:
 
-bash
+```bash
 python3 -m venv venv
 source venv/bin/activate
-
+```
 Cuando está activo, verás (venv) al inicio de la línea de la terminal.
 
 2. Instalar las dependencias
-bash
+
+```bash
 pip install -r requirements.txt
+```
 
 Instala Django, Django REST Framework, SimpleJWT y django-cors-headers.
 
 3. Crear la base de datos
-bash
-python manage.py migrate
 
+```bash
+python manage.py migrate
+```
 Crea el archivo db.sqlite3 con todas las tablas. No hay que instalar ni configurar nada más.
 
 4. Ejecutar la API
-bash
+```bash
 python manage.py runserver
-
+```
 La API queda en: http://127.0.0.1:8000/api/v1/
 
 Para comprobar que responde, abre http://127.0.0.1:8000/api/v1/categorias/ en el navegador: debe mostrar [].
@@ -42,11 +47,12 @@ Para detener el servidor: Ctrl + C.
 
 El front (Frontend_Eventos) va en otra carpeta, al lado de este proyecto, y no se modifica. En una segunda terminal:
 
-bash
+```bash
 cd Frontend_Eventos
 npm install
 copy env.local.example .env.local
 npm run dev
+```
 
 (En Mac / Linux usa cp en lugar de copy.)
 
@@ -62,9 +68,9 @@ Con la API y el front encendidos, abre http://localhost:3000/diagnostico y pulsa
 
 También se puede ejecutar por consola, desde la carpeta del front:
 
-bash
+```bash
 npm run verificar -- http://127.0.0.1:8000/api/v1
-
+```
 Resultado esperado: 56/56 verificaciones y 50 / 50 puntos del bloque A.
 
 Durante la verificación aparecen errores 400, 401, 403, 404 y 409 en la consola del navegador. Son esperados: el verificador los provoca a propósito.
