@@ -26,7 +26,7 @@ class Evento(models.Model):
     titulo = models.CharField(max_length=200)
     descripcion = models.TextField()
     lugar = models.CharField(max_length=150)
-    # PROTECT: la base de datos impide borrar una categoría que tiene eventos.
+    # la base de datos impide borrar una categoría que tiene eventos.
     categoria = models.ForeignKey(
         Categoria, null=True, blank=True, on_delete=models.PROTECT, related_name='eventos'
     )

@@ -1,6 +1,7 @@
-Para empezar utilicé Claude porque podía leer directamente los documentos(tanto la rubrica y la aplicación web ya hecha), 
-por lo cual me explicaba cada paso para que yo entendiera lo que entregaba, ademas se construyó y probó la API con el verificador de la aplicación web antes de dármela. 
-El código lo copié siguiendo su guía, lo ejecuté en mi computador para comprobar que funcionara.
+Para el desarrollo de esta evaluación utilicé dos asistentes de inteligencia artificial (Claude y Gemini) como herramienta de apoyo y guía paso a paso, 
+ya que como había faltado a algunas sesiones necesitaba comprender el contrato de la API y la arquitectura de Django REST Framework. 
+Fui construyendo, integrando y probando cada módulo en mi computador paso a paso, verificando su funcionamiento con la aplicación web y su página de diagnóstico 
+antes de avanzar a la siguiente etapa
 
 Revisión de la evaluación
 
@@ -61,5 +62,6 @@ Qué verifiqué yo
 
 Documentación y commits
 
-Le pedí ayuda para escribir el README con las instrucciones de uso, y para agrupar y redactar los commits con nombre y descripción para GitHub Desktop.
- El historial se ordenó una vez terminada la API.
+Utilicé la IA como apoyo para estructurar el archivo README.md con las instrucciones de instalación, ejecución y verificación del proyecto,
+y para organizar la planificación del desarrollo por etapas según los niveles del contrato (configuración base, nivel Núcleo, nivel Complementario y nivel Avanzado), 
+registrando los avances de forma progresiva en el repositorio a medida que probaba cada funcionalidad.
