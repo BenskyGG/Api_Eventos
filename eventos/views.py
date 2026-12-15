@@ -14,29 +14,29 @@ from .serializers import (
 )
 
 
-# ------------------------------------------------------------ autenticación
-class RegistroView(generics.CreateAPIView):          # A1
+# --autenticación
+class RegistroView(generics.CreateAPIView):          
     queryset = User.objects.all()
     serializer_class = RegistroSerializer
     permission_classes = [AllowAny]
 
 
-class PerfilView(generics.RetrieveAPIView):          # A4
+class PerfilView(generics.RetrieveAPIView):          
     serializer_class = UsuarioSerializer
     permission_classes = [IsAuthenticated]
 
     def get_object(self):
-        return self.request.user                     # el dueño del token; no hay id en la ruta
+        return self.request.user                    
 
 
-# ------------------------------------------------------------ categorías
+# --categorías
 class CategoriaListaView(generics.ListCreateAPIView):   # K1, K2
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
-    pagination_class = None                              # arreglo simple en la raíz
+    pagination_class = None                             
 
 
-class CategoriaDetalleView(generics.RetrieveUpdateDestroyAPIView):   # K3, K4, K4b, K5
+class CategoriaDetalleView(generics.RetrieveUpdateDestroyAPIView):   
     queryset = Categoria.objects.all()
     serializer_class = CategoriaSerializer
 
@@ -51,43 +51,43 @@ class CategoriaDetalleView(generics.RetrieveUpdateDestroyAPIView):   # K3, K4, K
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
-# ------------------------------------------------------------ etiquetas
-class EtiquetaListaView(generics.ListCreateAPIView):    # T1, T2 (no hay detalle)
+# --etiquetas
+class EtiquetaListaView(generics.ListCreateAPIView):    
     queryset = Etiqueta.objects.all()
     serializer_class = EtiquetaSerializer
     pagination_class = None
 
 
-# ------------------------------------------------------------ eventos
+# --eventos
 def eventos_base():
     return Evento.objects.select_related('categoria', 'organizador').prefetch_related('etiquetas')
 
 
-class EventoListaView(generics.ListCreateAPIView):      # E1, E2
+class EventoListaView(generics.ListCreateAPIView):     
     serializer_class = EventoSerializer
     pagination_class = EventoPaginacion
     filter_backends = [SearchFilter, OrderingFilter]
-    search_fields = ['titulo', 'descripcion', 'lugar']   # ?search=  (icontains: sin distinguir mayúsculas)
-    ordering_fields = ['titulo', 'id']                   # ?ordering=-id
-    ordering = ['titulo']                                # orden por defecto
+    search_fields = ['titulo', 'descripcion', 'lugar']   
+    ordering_fields = ['titulo', 'id']                  
+    ordering = ['titulo']                                
 
     def get_queryset(self):
         qs = eventos_base()
 
         categoria = self.request.query_params.get('categoria')
-        if categoria is not None and categoria.isdigit():   # un valor no numérico se ignora
+        if categoria is not None and categoria.isdigit():   
             qs = qs.filter(categoria_id=int(categoria))
 
         if self.request.query_params.get('mios') == '1' and self.request.user.is_authenticated:
-            qs = qs.filter(organizador=self.request.user)   # sin token se ignora
+            qs = qs.filter(organizador=self.request.user)   
 
         return qs
 
     def perform_create(self, serializer):
-        serializer.save(organizador=self.request.user)      # el organizador sale del token
+        serializer.save(organizador=self.request.user)      
 
 
-class EventoDetalleView(generics.RetrieveUpdateDestroyAPIView):      # E3, E4, E5, E6
+class EventoDetalleView(generics.RetrieveUpdateDestroyAPIView):      
     queryset = eventos_base()
     serializer_class = EventoSerializer
     permission_classes = [IsAuthenticatedOrReadOnly, EsOrganizador]

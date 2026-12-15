@@ -5,7 +5,7 @@ from rest_framework import serializers
 from .models import Categoria, Etiqueta, Evento
 
 
-# ------------------------------------------------------------ usuarios
+# --usuarios
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -22,7 +22,6 @@ class RegistroSerializer(serializers.ModelSerializer):
         fields = ['id', 'username', 'email', 'password', 'password2']
 
     def validate_password(self, value):
-        # Aplica los validadores de Django (largo, claves comunes, solo números...).
         password_validation.validate_password(value)
         return value
 
@@ -33,11 +32,10 @@ class RegistroSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         validated_data.pop('password2')
-        # create_user guarda la contraseña cifrada (hash), nunca en texto plano.
         return User.objects.create_user(**validated_data)
 
 
-# ------------------------------------------------------------ categorías y etiquetas
+# --categorías y etiquetas
 class CategoriaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categoria
@@ -50,7 +48,7 @@ class EtiquetaSerializer(serializers.ModelSerializer):
         fields = ['id', 'nombre']
 
 
-# ------------------------------------------------------------ eventos
+# --eventos
 class EventoSerializer(serializers.ModelSerializer):
     titulo = serializers.CharField(min_length=3, max_length=200)
     descripcion = serializers.CharField(min_length=10)
@@ -64,11 +62,10 @@ class EventoSerializer(serializers.ModelSerializer):
         queryset=Etiqueta.objects.all(), many=True, required=False
     )
 
-    # Solo salida: los datos completos.
+
     categoria_detalle = CategoriaSerializer(source='categoria', read_only=True)
     etiquetas_detalle = EtiquetaSerializer(source='etiquetas', many=True, read_only=True)
 
-    # Solo lectura: si el cliente lo envía, se ignora. Siempre sale del token.
     organizador = serializers.CharField(source='organizador.username', read_only=True)
 
     class Meta:
